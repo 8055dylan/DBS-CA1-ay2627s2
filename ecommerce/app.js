@@ -4,6 +4,7 @@ const path = require("path");
 
 const authRoutes = require("./routes/auth");
 const productRoutes = require("./routes/products");
+const reviewRoutes = require("./routes/reviews");
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/product", productRoutes);
+app.use("/api/review", reviewRoutes);
 
 
 // Serve HTML pages
@@ -43,6 +45,19 @@ app.get("/review/delete", (req, res) => {
 });
 app.get("/admin/dashboard/salesOrderSummary", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin", "dashboard", "salesOrderSummary", "index.html"));
+});
+
+// Malformed JSON bodies return a JSON error instead of an HTML stack trace
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ success: false, message: "Request body is not valid JSON." });
+  }
+  next(err);
+});
+
+// Unknown API routes return JSON instead of an HTML error page
+app.use("/api", (req, res) => {
+  res.status(404).json({ success: false, message: "API endpoint not found." });
 });
 
 const PORT = process.env.PORT || 3000;
