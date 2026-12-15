@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Reviews – HydroMax Shop</title>
+  <link rel="stylesheet" href="/review/retrieve/all/style.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-brand" href="/product/retrieve"><span>💧</span><span>HydroMax Shop</span></a>
+    <div class="nav-links">
+      <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/product/retrieve" class="nav-link">Products</a>
+      <a href="/review/retrieve/all" class="nav-link active">My Reviews</a>
+      <a href="/review/create" class="nav-link">Write a Review</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>My Reviews</h1>
+    <p>View, update or delete the reviews you have written</p>
+  </div>
+
+  <main class="main-content">
+    <div id="message" class="message hidden"></div>
+
+    <div class="toolbar">
+      <span id="reviewCount" class="muted">Loading reviews...</span>
+      <div class="toolbar-actions">
+        <select id="sortReviews" class="form-control form-control-sm">
+          <option value="recent">Most recently updated</option>
+          <option value="rating-desc">Highest rating</option>
+          <option value="rating-asc">Lowest rating</option>
+          <option value="comments">Most comments</option>
+        </select>
+        <a href="/review/create" class="btn btn-primary btn-sm">+ Write a Review</a>
+      </div>
+    </div>
+
+    <div id="reviewList" class="review-list"></div>
+  </main>
+
+  <footer class="footer"><p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p></footer>
+
+  <script src="/common/utils.js"></script>
+  <script src="/review/retrieve/all/script.js"></script>
+</body>
+</html>
