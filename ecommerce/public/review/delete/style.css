@@ -1,0 +1,7 @@
+@import url("/review/common.css");
+
+.page-header.danger { background: linear-gradient(135deg, #a83232, #d9534f); }
+.preview { border: 1px solid #eee; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+.preview .name { font-weight: 700; font-size: 1.05rem; color: #1a1a2e; margin-bottom: 6px; }
+.preview .text { margin-top: 10px; line-height: 1.6; white-space: pre-wrap; color: #444; }
+.warning-box { background: #fff3cd; border: 1px solid #ffe08a; color: #856404; padding: 14px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 0.9rem; line-height: 1.5; }

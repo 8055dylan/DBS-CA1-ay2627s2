@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Update Review – HydroMax Shop</title>
+  <link rel="stylesheet" href="/review/update/style.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-brand" href="/product/retrieve"><span>💧</span><span>HydroMax Shop</span></a>
+    <div class="nav-links">
+      <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/product/retrieve" class="nav-link">Products</a>
+      <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+      <a href="/review/create" class="nav-link">Write a Review</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Update Review</h1>
+    <p>Edit your rating or review text</p>
+  </div>
+
+  <main class="main-content">
+    <div id="message" class="message hidden"></div>
+
+    <div class="card" id="updateCard">
+      <div class="product-summary" id="productSummary">Loading review...</div>
+
+      <form id="updateForm" novalidate>
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="star-input" id="starInput">
+            <input type="radio" name="rating" id="star5" value="5"/><label for="star5" title="5 - Excellent">★</label>
+            <input type="radio" name="rating" id="star4" value="4"/><label for="star4" title="4 - Good">★</label>
+            <input type="radio" name="rating" id="star3" value="3"/><label for="star3" title="3 - Average">★</label>
+            <input type="radio" name="rating" id="star2" value="2"/><label for="star2" title="2 - Poor">★</label>
+            <input type="radio" name="rating" id="star1" value="1"/><label for="star1" title="1 - Terrible">★</label>
+          </div>
+          <span class="rating-text" id="ratingText">Select a rating</span>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewText">Your Review</label>
+          <textarea id="reviewText" class="form-control" maxlength="1200"></textarea>
+          <div class="hint"><span id="editedInfo"></span><span id="charCount">0 / 1000</span></div>
+        </div>
+
+        <div class="form-actions">
+          <a href="/review/retrieve/all" class="btn btn-secondary">Cancel</a>
+          <button type="submit" id="submitBtn" class="btn btn-warning">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer"><p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p></footer>
+
+  <script src="/common/utils.js"></script>
+  <script src="/review/update/script.js"></script>
+</body>
+</html>

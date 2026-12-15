@@ -1,0 +1,4 @@
+@import url("/review/common.css");
+
+.product-summary { padding: 14px 16px; background: #f5f9fd; border-radius: 8px; margin-bottom: 22px; }
+.product-summary .name { font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
